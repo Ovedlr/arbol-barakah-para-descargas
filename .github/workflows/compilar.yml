@@ -1,0 +1,28 @@
+name: Compilar ArbolBarakah.exe
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name ArbolBarakah --icon arbol_barakah.ico --add-data "arbol_barakah.ico;." --add-data "recursos;recursos" --hidden-import pystray._win32 --exclude-module matplotlib --exclude-module scipy arbol_barakah.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArbolBarakah
+          path: dist/ArbolBarakah.exe
+      # Al subir una etiqueta v*, publica el .exe como Release: GitHub cuenta sus descargas y el panel las muestra.
+      - name: Publicar Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ArbolBarakah.exe
+          body: "Árbol de Navidad Barakah ${{ github.ref_name }}. Descarga ArbolBarakah.exe y ábrelo con doble clic. Aviso de privacidad en LEEME.txt."

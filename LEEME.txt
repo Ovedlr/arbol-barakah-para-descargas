@@ -1,0 +1,100 @@
+ÁRBOL DE NAVIDAD BARAKAH · versión 2.3.0 (diseño 3D y mensajes administrados desde el panel)
+Corporación Cultural y Artística Barakah · diciembre de 2026
+
+
+1. PARA QUIEN LO VA A USAR (SIN CONOCIMIENTOS DE SISTEMAS)
+
+Solo necesita el archivo ArbolBarakah.exe. No hay que instalar nada.
+
+1. Copie ArbolBarakah.exe en una carpeta fija, por ejemplo Documentos.
+2. Haga doble clic en el archivo.
+3. Si Windows muestra "Windows protegió su PC", pulse "Más información" y luego "Ejecutar de todas formas". El aviso sale porque el programa no tiene firma digital comercial.
+4. El árbol aparece abajo a la derecha y lo saluda con una notificación.
+5. Desde la primera vez, el árbol se abre solo cada vez que se enciende el computador. Se puede desactivar en el panel, pestaña General.
+
+Para quitarlo: clic derecho sobre el árbol y Salir. Para desinstalarlo: desmarque el inicio automático, salga y borre el archivo.
+
+
+2. PARA QUIEN GENERA EL .EXE
+
+Opción A, en un computador con Windows:
+1. Instale Python 3.12 desde https://www.python.org/downloads/ y marque "Add python.exe to PATH".
+2. Antes de compilar, abra remoto.py y pegue en URL_SERVIDOR la dirección /exec del servidor "Árbol Barakah" (ver la sección 6). Si se deja vacía, el árbol funciona solo con los cinco mensajes internos y no envía nada.
+3. Descomprima la carpeta completa. Deben quedar juntos: arbol_barakah.py, render3d.py, remoto.py, arbol_barakah.ico, la carpeta recursos (tipografías y logo), requirements.txt y compilar.bat.
+4. Haga doble clic en compilar.bat. Al terminar se abre la carpeta dist con ArbolBarakah.exe (unos 30 a 40 MB, porque incluye el motor gráfico).
+
+Comandos equivalentes, desde la consola en esa carpeta:
+py -m pip install -r requirements.txt
+py -m PyInstaller --noconfirm --clean --onefile --windowed --name ArbolBarakah --icon arbol_barakah.ico --add-data "arbol_barakah.ico;." --add-data "recursos;recursos" --hidden-import pystray._win32 --exclude-module matplotlib --exclude-module scipy arbol_barakah.py
+
+Opción B, sin instalar Python (GitHub):
+Suba la carpeta completa a un repositorio público (sugerido: Ovedlr/arbol-barakah), incluida .github/workflows/compilar.yml. En la pestaña Actions, abra "Compilar ArbolBarakah.exe" y pulse "Run workflow". Al terminar, descargue ArbolBarakah.exe en Artifacts.
+Para publicar una versión con contador de descargas: cree una etiqueta (tag) como v2.3.0 y súbala. El flujo compila y crea una publicación (Release) con ArbolBarakah.exe. Enlace fijo para compartir: https://github.com/Ovedlr/arbol-barakah/releases/latest/download/ArbolBarakah.exe
+
+Para probar sin compilar: py arbol_barakah.py
+
+
+3. MANUAL DEL PANEL DE OPCIONES
+
+Cómo abrirlo: doble clic sobre el árbol, clic derecho y "Abrir opciones", el icono del árbol junto al reloj de Windows o volver a abrir ArbolBarakah.exe. Los cambios se guardan solos.
+
+PESTAÑA ÁRBOL
+Mostrar el árbol: lo muestra o lo oculta. Los mensajes siguen funcionando aunque esté oculto.
+Tamaño: de 50 % a 200 %. La base del árbol queda en el mismo sitio.
+Opacidad: de 30 % a 100 %. Con menos opacidad el árbol es más transparente.
+Adornos: Barakah (esferas doradas, moradas y perla, regalos morado y dorado) o Clásico (rojo y dorado). Regalos al pie: muestra u oculta los regalos. Al cambiar el tamaño o los adornos, el árbol se vuelve a dibujar en menos de un segundo.
+Posición: cinco botones (esquinas y centro). También se puede arrastrar con el mouse.
+Mantenerlo siempre encima: queda sobre las demás ventanas.
+Atravesable: los clics pasan a través del árbol, que ya no se puede arrastrar. Se quita desde el icono junto al reloj.
+
+PESTAÑA NIEVE
+Activar la nieve: enciende o apaga la nieve.
+Cantidad de copos: de 10 a 300.
+Velocidad: de 1 (lenta) a 10 (rápida).
+Dónde cae: alrededor del árbol, o en todo el escritorio. En todo el escritorio la nieve nunca bloquea los clics.
+
+PESTAÑA MENSAJES
+Los mensajes los administra Barakah desde su panel web (sección Árbol de Navidad): los edita, inserta, activa o desactiva y los ordena. El árbol recibe la lista al abrirse y luego cada 3 horas, y guarda una copia para funcionar sin internet. Si nunca ha podido conectarse, usa los cinco mensajes originales que trae incluidos. Quien usa el árbol no puede ver, editar ni borrar los textos.
+Orden: los mensajes salen por turnos, en el orden del panel. Cuando Barakah inserta uno nuevo, ocupa el primer lugar y es el siguiente en salir.
+Mostrar los mensajes de Barakah: los activa o desactiva.
+Frecuencia: un mensaje cada 5, 10, 15, 20, 30, 45 o 60 minutos (predeterminado: 10). El primero sale un minuto después de abrir el árbol.
+Los mensajes aparecen como notificación con guirnalda, deslizándose desde el borde derecho de la pantalla.
+Se cierra: con un clic, o sola después de los segundos indicados (predeterminado: 25).
+Próximo mensaje: indica la hora del siguiente.
+Ver un mensaje ahora: muestra uno sin esperar.
+
+VALORES PREDETERMINADOS
+Tamaño 69 %, opacidad 100 %, no se mantiene encima de las ventanas, 78 copos de nieve, un mensaje cada 10 minutos todos los días, y se abre solo al encender el computador.
+
+PESTAÑA GENERAL
+Abrir el árbol automáticamente al encender el computador.
+Modo discreto: el árbol, la nieve y los mensajes se ocultan durante presentaciones, videos, juegos y videollamadas en pantalla completa. Los mensajes que lleguen en ese momento esperan y salen al terminar.
+Fluidez: Ahorro (12 cuadros por segundo, ideal para portátiles con batería), Normal (24) o Alta (40).
+Restaurar valores de fábrica y Cerrar el árbol.
+
+La configuración se guarda en %APPDATA%\ArbolBarakah\config.json. Si ocurre un error, el detalle queda en error.log en esa misma carpeta.
+
+
+4. DISEÑO 3D
+Árbol con miles de agujas iluminadas desde arriba a la izquierda, puntas escarchadas y profundidad (las ramas de atrás se ven más oscuras y desenfocadas). Esferas brillantes con reflejo y algunas con escarcha. Estrella facetada con halo, rayos que giran y destello. 78 luces cálidas que titilan, guirnaldas de cuentas doradas, nieve con copos cercanos desenfocados y regalos sobre nieve. El regalo principal lleva el logo de Barakah (loto y nombre en dorado) en la parte inferior.
+La ventana tiene transparencia por píxel: bordes suaves y brillos reales sobre cualquier fondo de escritorio. Las zonas transparentes dejan pasar los clics.
+Tipografías de los mensajes: Cinzel y Montserrat (licencia libre SIL OFL, incluida en la carpeta recursos).
+
+
+5. PALETA BARAKAH APLICADA
+#faba2f dorado principal: estrella, guirnaldas, esferas y cintas.
+#fecb4a dorado de brillo: destellos, rayos de la estrella y bolitas.
+#301638 morado de fondo: notificaciones, esferas y regalos morados (aclarados para que el brillo se note).
+#ffffff blanco: nieve, texto de los mensajes y esferas perla.
+#000000 negro: reservado para textos.
+El verde del follaje no es de la paleta; se usa para que se reconozca como árbol de Navidad.
+
+
+6. ADMINISTRACIÓN REMOTA Y PRIVACIDAD
+Servidor: proyecto de Google Apps Script "Árbol Barakah", independiente de la boletería, en la cuenta de la Corporación. Panel: https://ovedlr.github.io/boletas/#/admin, sección Árbol de Navidad, con la misma clave del panel.
+Pestaña Mensajes: editar, insertar (queda de primero), activar o desactivar, subir o bajar y eliminar. Siempre queda al menos un mensaje activo. Máximo 240 caracteres por mensaje.
+Pestaña Descargas y uso: descargas (contador de GitHub Releases), instalaciones aproximadas, equipos activos hoy, en 7 y en 30 días, aperturas, versiones en uso y gráfica de los últimos 14 días.
+Pestaña Ajustes: repositorio de GitHub donde se publican las descargas.
+
+Aviso de privacidad. Responsable: Corporación Cultural y Artística Barakah. Cada vez que el árbol se abre con internet, envía a su servidor un identificador aleatorio creado en el equipo (no se relaciona con la persona), la versión del programa y el sistema operativo. Finalidad: contar instalaciones y versiones en uso de forma aproximada y entregar los mensajes de Barakah. No se guardan nombres, correos, direcciones IP, archivos ni actividad del equipo. Los datos se guardan en una hoja privada de Google de la Corporación. Para no enviar el registro basta con cerrar el árbol o usarlo sin internet; para borrar el identificador, elimine el archivo equipo.id de la carpeta %APPDATA%\ArbolBarakah. Consultas: infobarakah.co@gmail.com.
+Archivos en esa carpeta: config.json (opciones), equipo.id (identificador aleatorio) y mensajes_remotos.json (última lista de mensajes recibida).
