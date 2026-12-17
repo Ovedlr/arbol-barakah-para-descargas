@@ -21,7 +21,7 @@ import uuid
 # URL /exec del servidor "Árbol Barakah". Vacía = la app funciona solo con los mensajes internos.
 URL_SERVIDOR = "https://script.google.com/macros/s/AKfycbyJQGNbmEmSgc7DeTihQcUYNfRa0GoChsjRrWjSRYmJNy43Y5nxvO7Dmvm0TZBuRds_/exec"
 
-INTERVALO_CONSULTA = 5 * 60    # segundos entre consultas de mensajes mientras la app está abierta
+INTERVALO_CONSULTA = 10 * 60   # segundos entre consultas de mensajes mientras la app está abierta
 TIEMPO_ESPERA = 10              # segundos máximos por consulta
 MAX_MENSAJES = 60
 MAX_TEXTO = 240
